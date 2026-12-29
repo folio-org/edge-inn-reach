@@ -1,5 +1,8 @@
 ## v4.1.0-SNAPSHOT In progress
 
+### Tech Dept
+* Add DeployConfig.json (ADR-0013 Configuration Management) ([EDGINREACH-108](https://folio-org.atlassian.net/browse/EDGINREACH-108))
+
 ### Bug fixes
 * Restore Accept/Content-Type header forwarding to mod-inn-reach D2IR endpoints ([EDGINREACH-98](https://folio-org.atlassian.net/browse/EDGINREACH-98))
 

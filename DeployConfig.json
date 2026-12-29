@@ -1,0 +1,108 @@
+{
+  "_disclaimer": "Default values are calibrated against the Trillium R1 2026 modules configuration baseline. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "edge-inn-reach configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "64",
+        "description": "CPU request/limit for the edge-inn-reach container"
+      },
+      {
+        "name": "memory",
+        "value": "1024",
+        "description": "Memory hard limit for the edge-inn-reach container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "896",
+        "description": "Memory reservation (soft limit) for the edge-inn-reach container in MiB"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "edge-inn-reach is stateless and supports horizontal scaling."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for edge-inn-reach API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0",
+        "description": "Additional JVM options applied to the edge-inn-reach process.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "FOLIO_CLIENT_OKAPIURL",
+        "value": null,
+        "description": "Okapi/gateway base URL used for outbound calls (folio.client.okapiUrl).",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "Password of the system user required by folio-spring-system-user (not actively used by the module).",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "Djwt_secret",
+        "value": null,
+        "description": "Secret used to sign JWT tokens issued by the edge API.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "Djwt_exp_time_sec",
+        "value": "599",
+        "description": "JWT token expiration time in seconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "secure_store",
+        "value": "Ephemeral",
+        "description": "Type of secure store to use. Valid: Ephemeral, AwsSsm, Vault.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "secure_store_props",
+        "value": "/etc/edge/ephemeral.properties",
+        "description": "Path to a properties file specifying secure store configuration.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "innreach_tenants",
+        "value": "innreach_tenants",
+        "description": "Name of the secure store variable that contains the comma separated list of tenants.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "innreach_tenants_mappings",
+        "value": "innreach_tenants_mappings",
+        "description": "Name of the secure store variable that contains the comma separated list of localServerKey:tenant mappings.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "innreach_client",
+        "value": "innreachClient",
+        "description": "User name (and salt) of the institutional user used for INN-Reach tenants.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      }
+    ]
+  }
+}
